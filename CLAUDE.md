@@ -25,4 +25,6 @@ npm run lint    # eslint (flat config)
 - Default to Server Components; add `"use client"` only for genuinely interactive pieces so pages ship minimal JS.
 - Design tokens are CSS variables in `src/app/globals.css` (one layered dark theme; no light mode), exposed to Tailwind via `@theme inline` as `background`, `surface`, `foreground`, `muted`, `border`, `accent`, `accent-soft`. Use these classes rather than raw palette colors.
 - Page width comes from the shared `container` class string in `src/components/section.tsx`; home page copy lives in `src/content/home.ts`.
+- **Case studies** (`/work/[slug]`): an entry in `selectedWork` (`src/content/home.ts`) with a `slug` supplies the header (title, company, role, period, summary, stack) and makes its home card link; the body is `src/content/work/<slug>.mdx`, dynamically imported by `src/app/work/[slug]/page.tsx` (`generateStaticParams` + `dynamicParams = false`). Start from `src/content/work/_template.mdx`. MDX element styling is global in `src/mdx-components.tsx` (required by `@next/mdx`).
+- Case study copy is public: no customer names, ticket ids, internal service names, or unpublished numbers.
 - Static assets in `public/` (existing project/blog images under `public/images/`, referenced as `/images/...`).

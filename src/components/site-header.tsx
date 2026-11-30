@@ -3,9 +3,9 @@ import { container } from "@/components/section";
 import { profile } from "@/content/home";
 
 const nav = [
-  { href: "#work", label: "Work" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
+  { href: "/#work", label: "Work" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#projects", label: "Projects" },
 ];
 
 export function SiteHeader() {
@@ -19,18 +19,18 @@ export function SiteHeader() {
           <ul className="flex gap-8 text-muted max-sm:hidden">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="transition-colors hover:text-foreground">
+                <Link href={item.href} className="transition-colors hover:text-foreground">
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-accent"
           >
             Contact
-          </a>
+          </Link>
         </nav>
       </div>
     </header>

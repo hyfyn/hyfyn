@@ -6,6 +6,9 @@ export type WorkItem = {
   role: string;
   outcome: string;
   tech: string[];
+  // Set when src/content/work/<slug>.mdx exists; the card then links to /work/<slug>.
+  slug?: string;
+  period?: string;
 };
 
 export type ExperienceItem = {
@@ -52,6 +55,8 @@ export const selectedWork: WorkItem[] = [
     company: "Quantum Metric",
     title: "Customer-Hosted KMS",
     role: "Senior Software Engineer",
+    slug: "customer-hosted-kms",
+    period: "2026",
     outcome:
       "Built customer-hosted key management end to end — settings UI, replay decryption, and a reference KMS service — so enterprise customers replay sessions without private keys ever reaching the browser.",
     tech: ["React", "TypeScript", "Node", "Express", "RSA-OAEP", "Docker"],
@@ -60,6 +65,8 @@ export const selectedWork: WorkItem[] = [
     company: "Quantum Metric",
     title: "Events V2 Migration",
     role: "Senior Software Engineer",
+    slug: "events-v2-migration",
+    period: "2026",
     outcome:
       "Built most of the new event settings UI and the backend cutover that took it live, then caught a bug silently dropping customer events and shipped an audit and automatic recovery.",
     tech: ["React", "TypeScript", "TanStack Table"],
@@ -68,6 +75,8 @@ export const selectedWork: WorkItem[] = [
     company: "Quantum Metric",
     title: "Adobe Experience Platform Integration",
     role: "Senior Software Engineer",
+    slug: "adobe-experience-platform",
+    period: "2025 — 2026",
     outcome:
       "Built most of the Adobe AEP/CJA schema wizard, so customers can send Quantum Metric data into Adobe with no custom work.",
     tech: ["React", "TypeScript", "Adobe AEP"],
@@ -76,22 +85,25 @@ export const selectedWork: WorkItem[] = [
     company: "Kinsta",
     title: "Premium Staging Environments",
     role: "Team Lead",
+    slug: "kinsta-premium-staging-environments",
     outcome:
       "Led the team that built a staging environments add-on, generating over $25K in new monthly recurring revenue.",
-    tech: ["React", "TypeScript", "GraphQL", "Stripe"],
+    tech: ["React", "TypeScript", "GraphQL", "Stripe", "Ansible", "GCP"],
   },
   {
     company: "Kinsta",
     title: "Uptime Monitoring at Scale",
     role: "Team Lead",
+    slug: "kinsta-uptime-monitoring",
     outcome:
       "Replaced a Node uptime service with the ELK stack to meet our SLA — scaling to 100,000+ sites checked every 2 minutes.",
-    tech: ["ELK Stack", "Node", "GCP"],
+    tech: ["ELK Stack", "Node", "Kubernetes", "GCP"],
   },
   {
     company: "HomeAdvisor",
     title: "Concierge Booking Flow",
     role: "Frontend Lead",
+    slug: "homeadvisor-concierge-booking",
     outcome:
       "Led the frontend on a concierge booking and checkout flow for pre-priced home service packages.",
     tech: ["Vue.js", "Stripe"],
@@ -172,3 +184,7 @@ export const stack = [
   "GCP",
   "Docker",
 ];
+
+export const caseStudies = selectedWork.filter(
+  (item): item is WorkItem & { slug: string } => Boolean(item.slug),
+);

@@ -1,0 +1,36 @@
+## Context
+
+Many Quantum Metric customers also run Adobe Experience Platform (AEP) and Customer Journey Analytics (CJA). To use Quantum Metric data alongside the rest of their customer data, they need it to land in Adobe in a shape that matches their Adobe schemas, which used to mean custom integration work.
+
+## My role
+
+I built most of the schema wizard that maps Quantum Metric data into Adobe, over roughly 45 shipped changes from mid-2025 to early 2026, and followed it through the SDK so data landed where customers' reports expected it.
+
+## Approach
+
+### A wizard instead of a services engagement
+
+The goal was for customers to set up the integration themselves. I built the wizard around a tree editor for the schema, with:
+
+- **Schema import**, so customers can start from the AEP schemas they already have
+- **Type mapping** between Quantum Metric fields and Adobe types
+- **Identity maps**, so Adobe can tie sessions to customer profiles
+- **Validations** that catch mapping problems before anything is sent
+- **Deprecation handling**, so schemas keep working as fields change
+- **Resizable panels**, because real schemas are large and deeply nested
+
+### Meeting customers' schemas where they are
+
+Customers with existing Adobe schemas don't want to restructure them for a new data source. I made the location where Quantum Metric data is written configurable for imported schemas, shipping the change across four repositories, including the SDK.
+
+### Following the data all the way through
+
+After launch, I tracked down an SDK bug that wrote data to the wrong path in AEP, so it never showed up in customers' Adobe reports. The fix made data land exactly where those reports read it.
+
+## Outcome
+
+- Customers can send Quantum Metric data into Adobe with no custom work.
+- Customers with existing Adobe schemas can use them as they are.
+- Data lands where Adobe reports expect it.
+
+> An integration isn't done when the UI ships. It's done when the data shows up in the customer's report.

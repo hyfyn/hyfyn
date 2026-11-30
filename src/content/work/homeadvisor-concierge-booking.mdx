@@ -1,0 +1,40 @@
+![A pre-priced fencing project quote](/images/projects/homeadvisor/ha_hero.png)
+
+## Context
+
+Hiring for a home project usually means collecting quotes, comparing pros and haggling over price. HomeAdvisor launched a new product to take that off homeowners' plates: quote the project upfront, and if the homeowner accepts, a HomeAdvisor concierge finds a pro to do the work at that price.
+
+## My role
+
+I led the frontend for the booking flow, from the project questions through pricing and checkout.
+
+## Approach
+
+### Pricing from real project data
+
+![Price quote and deposit](/images/projects/homeadvisor/ha_payment.png)
+
+After the homeowner described the project, we compared its details with similar projects booked in their area to produce a price range. The concierge then worked with the homeowner on the final details and found a pro to do the work within the quote.
+
+### Booking with a concierge
+
+![Booking with a HomeAdvisor concierge](/images/projects/homeadvisor/ha_concierge.png)
+
+Once booked, the project went to a concierge, so the homeowner worked with HomeAdvisor rather than managing pros themselves.
+
+### Checkout and down payments
+
+![Final checkout](/images/projects/homeadvisor/ha_checkout.png)
+
+Checkout used Stripe Elements. We created a Stripe customer for each homeowner to track their project and collect a down payment. Concierges could see every purchased project and its details while managing the pipeline and collecting payments.
+
+### Changing course when conversion lagged
+
+Early conversion rates were low. Rather than tweak the original flow, we changed how the offer was presented: how the package details were shown, how down payments were captured, and letting homeowners customize the project being quoted. The new UI improved conversion, and A/B testing it against the original showed what was and wasn't working.
+
+## Outcome
+
+- The new flow improved conversion over the original.
+- The product was **on track to generate $500K**.
+
+> When the numbers say it isn't working, change the approach, then let an A/B test tell you why.
