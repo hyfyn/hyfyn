@@ -33,19 +33,19 @@ const HomePage: FC = () => {
               HyFyn is a company I started while freelancing. The story behind
               the company name is from people greeting my dog "Hi, Finn" which
               then became HyFyn. I do still freelance but the company has closed
-              and I now work at Kinsta. I held onto the moniker for my online
-              identity and branding.
+              and I now work at Quantum Metric. I held onto the moniker for my
+              online identity and branding.
             </p>
           </Grid>
         </div>
         <p>
-          Currently I focus on JavaScript by building web apps using TypeScript
-          with React, Next.js, GraphQL, and Prisma.
+          The past 5 years I have been focused on all things JavaScript and
+          keeping up with TypeScript, React, Next, Node, and GraphQL.
         </p>
         <p>
-          10 years ago my career began by using WordPress to build web sites. My
-          background with WordPress led me into PHP and Laravel with a passion
-          for Vue.js.
+          10 years ago my career began with using WordPress to build web sites.
+          My background with WordPress led me into PHP and Laravel with a
+          passion for Vue.js which led me into the world of JavaScript.
         </p>
       </ContentSection>
       <ContentSection h1="Prior Work" h2="A Decade of Learning">
