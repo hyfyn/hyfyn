@@ -57,7 +57,7 @@ export const selectedWork: WorkItem[] = [
     period: "2026",
     outcome:
       "Built customer-hosted key management end to end — settings UI, replay decryption, and a reference KMS service — so enterprise customers replay sessions without private keys ever reaching the browser.",
-    tech: ["React", "TypeScript", "Node", "Express", "RSA-OAEP", "Docker"],
+    tech: ["Go", "React", "TypeScript", "Node", "Express", "RSA-OAEP", "Docker"],
   },
   {
     company: "Quantum Metric",
@@ -67,7 +67,7 @@ export const selectedWork: WorkItem[] = [
     period: "2026",
     outcome:
       "Built most of the new event settings UI and the backend cutover that took it live, then caught a bug silently dropping customer events and shipped an audit and automatic recovery.",
-    tech: ["React", "TypeScript", "TanStack Table"],
+    tech: ["Go", "React", "TypeScript", "TanStack Table"],
   },
   {
     company: "Quantum Metric",
@@ -77,7 +77,7 @@ export const selectedWork: WorkItem[] = [
     period: "2025 — 2026",
     outcome:
       "Built most of the Adobe AEP/CJA schema wizard, so customers can send Quantum Metric data into Adobe with no custom work.",
-    tech: ["React", "TypeScript", "Adobe AEP"],
+    tech: ["Go", "React", "TypeScript", "Adobe AEP"],
   },
   {
     company: "Kinsta",
