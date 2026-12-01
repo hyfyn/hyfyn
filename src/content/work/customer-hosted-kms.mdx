@@ -1,0 +1,35 @@
+## Context
+
+Quantum Metric records user sessions so teams can replay exactly what a customer saw. Sensitive values in those sessions are encrypted, and viewing them in replay means decrypting them.
+
+Enterprise customers with strict security requirements wanted to keep their private keys inside their own infrastructure, rather than ever handing them to a browser. Customer-hosted KMS (key management service) lets them run the decryption themselves: replay asks the customer's KMS to decrypt, and the private key never leaves their environment.
+
+## My role
+
+I built the feature across the full stack: the configuration foundation, decryption in the replay pipeline, the settings UI, and a reference KMS service customers can use as a starting point for their own.
+
+## Approach
+
+### Moving key configuration onto a modern foundation
+
+Crypto key configuration lived in a legacy database. Before building anything new, I moved it into the configuration service that delivers settings to the rest of the platform: new key routes, public key delivery from the new source, and then removing the old migration script and feature flag. Everything else in the project builds on this.
+
+### Decrypting in replay without a private key in the browser
+
+In the replay pipeline, I built the flow that sends encrypted keys, together with the user's access token, to the customer's KMS. It supports batch decryption to keep replay fast, key IDs so customers can rotate keys, and clear errors passed back to the UI when a KMS call fails. I also hardened session decryption against missing or malformed data, so one bad session can't break replay.
+
+### A reference KMS customers can build from
+
+Asking customers to stand up a KMS from a spec slows onboarding. I built a reference service from scratch: Express and SQLite, RSA-OAEP decryption, support for Quantum Metric's key format, authentication, and Docker and TLS setup. When the SDK moved to a new encryption version, I updated it so the example stayed in step.
+
+### Settings customers can manage themselves
+
+I built the crypto key management and KMS settings UI, sourcing configuration only from the new service and adding key validation, so admins can set up and change their KMS without help from support.
+
+## Outcome
+
+- Enterprise customers can replay sessions while their private keys stay in their own infrastructure.
+- The reference service gives customers a working model to build their own KMS, which shortens onboarding.
+- After launch, I fixed the issues that blocked early adopters, including customer admins who couldn't decrypt in KMS mode and endpoint edits that failed validation.
+
+> Security features only matter if customers can adopt them. The reference implementation turned a spec into a working starting point.

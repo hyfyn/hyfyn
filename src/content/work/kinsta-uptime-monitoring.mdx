@@ -1,0 +1,26 @@
+## Context
+
+Kinsta checks every hosted site's uptime around the clock, and customers rely on those checks under Kinsta's SLA. The existing monitoring ran on a Node application that couldn't keep up with the number of sites or meet the SLA.
+
+## My role
+
+I led the team that replaced the Node service with a platform built on the ELK stack. We had a hard deadline and little outside oversight, so getting the right answers quickly was on us.
+
+## Approach
+
+### Moving fast without guessing
+
+With blockers coming up constantly, it was easy to make uninformed decisions just to keep moving. My approach: work out a few options as a team first, then take them to the people in the company who knew that area best. Showing our reasoning upfront got better answers faster, and sometimes ideas we hadn't considered.
+
+### Smoothing out CPU spikes
+
+The monitored sites list had to stay in sync with changes customers made, so a daily job re-added every site to monitoring. Because every site was added at once, every check went out at the same moment, and the pods running the checks spiked to **50% CPU** on every cycle.
+
+The long-term fix was to batch the work through our Pub/Sub service, but that would take time we didn't have. I chose a simpler fix first: spread the batched requests evenly across the check interval. CPU went from **50% spikes to a steady 15%**, and the Pub/Sub work moved to when time allowed.
+
+## Outcome
+
+- The new platform met the SLA and scaled to **100,000+ sites checked every 2 minutes**.
+- A small scheduling change cut peak CPU from 50% to a steady 15%.
+
+> Pick the fix that solves today's problem and keeps tomorrow's better fix possible.

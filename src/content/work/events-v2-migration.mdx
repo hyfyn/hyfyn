@@ -1,0 +1,40 @@
+## Context
+
+Events are the building blocks of Quantum Metric analytics: customers define them to track what matters in their product, and they power reports, dashboards and segments. The event settings experience and its storage had outgrown the legacy system behind them.
+
+Events V2 replaced both: a new settings UI for managing events at scale, backed by the modern configuration service. Moving every customer's events from V1 to V2 without losing anything was the hard part.
+
+## My role
+
+I built most of the Events V2 settings UI, led the backend cutover that let it go live, and owned finding and recovering events the migration dropped.
+
+## Approach
+
+### A settings UI built for scale
+
+I built the new event settings table: custom, sortable and resizable columns, filters, column search and favorites; bulk select, export and import; actions to duplicate, share, hide, pause and deactivate; an approval diff view; a detail side panel; real occurrence counts; and a flag for events that haven't triggered in seven days. I also brought CSV export over from V1, closing a gap that was blocking adoption.
+
+### Cutting the backend over
+
+I moved the platform's event reads and publish flow off the legacy database and onto the configuration service, including alerts and audit fields. I added the service endpoints V2 needed, such as built-in event definitions and the event manifest. This cutover is what let Events V2 go live.
+
+### Making the migration trustworthy
+
+Migration tooling that cries wolf gets ignored, so I fixed the false alarms it raised during customer migrations and surfaced skipped and definition-only rows in the UI.
+
+### Catching silent data loss
+
+While validating migrations, I found that a class of events, those combining conditions with no action trigger, was silently dropped during V1 to V2 migration. No error, just missing events. I:
+
+1. **Fixed the migration** so those events carry over correctly.
+2. **Built an audit for each customer account** listing every event the migration had dropped, with importable fixes, so no loss went unseen.
+3. **Added an API to restore events under their original IDs**, so existing reports and links kept working.
+4. **Shipped an automatic backfill at startup, behind a feature flag**, to recover lost events with no manual database work.
+
+## Outcome
+
+- Events V2 went live on the new backend, giving customers a modern way to manage events at scale.
+- Customers kept their events. Every dropped event was found, accounted for and restored under its original ID.
+- Recovery needed no manual database work.
+
+> The most valuable thing I did on this project was notice what *wasn't* there.

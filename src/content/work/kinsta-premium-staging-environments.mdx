@@ -1,0 +1,44 @@
+![The premium staging environment add-on in MyKinsta](/images/projects/kinsta/pse_hero.png)
+
+## Context
+
+Kinsta's managed WordPress hosting was built around two environments per site: staging and live. Multiple staging environments was one of our most requested features, but the platform wasn't designed to switch between more than two environment contexts.
+
+That assumption ran through everything: the GCP infrastructure, our Ansible playbooks, and the features customers used every day, like deploying, cloning and backups.
+
+## My role
+
+I was the team lead. I owned the plan, coordinated the work across frontend and infrastructure, and made the scope calls.
+
+## Approach
+
+### The scope decision
+
+My instinct was to ship a small set of features quickly to get it in front of customers. The team pushed back: because this was a **paid** add-on, it needed everything the free staging environment had, plus compute that matched the live environment. Asking customers to pay for less would be a bad experience.
+
+I agreed. The alternative, launching a free environment and later asking customers to pay to keep it, would have upset a lot of clients. That decision turned this into a year-long project, and it was the right call.
+
+### Making every feature environment-aware
+
+![Cloning an environment](/images/projects/kinsta/pse_clone_env.png)
+
+The core of the work was moving the existing feature set from "staging or live" to any number of environments, while keeping it working with our GCP infrastructure and existing Ansible playbooks.
+
+### A push hierarchy
+
+![Pushing one environment to another](/images/projects/kinsta/pse_push_env.png)
+
+Easy deploys to production are a big part of hosting at Kinsta. With more than one staging environment, we designed a hierarchy that let customers push between staging environments and still deploy any of them to production.
+
+### Restoring backups across environments
+
+![Restoring a backup to an environment](/images/projects/kinsta/pse_restore.png)
+
+We let customers restore any environment's backup to any other environment. In an emergency, a live backup can be restored to staging, fixed and deployed.
+
+## Outcome
+
+- Shipped Kinsta's premium staging environments add-on, one of its most requested features.
+- **Over $25K in new monthly recurring revenue.**
+
+> The fastest launch isn't always the right one. For a paid feature, completeness was the product.
