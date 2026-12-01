@@ -44,7 +44,7 @@ export const highlights = [
 ];
 
 export const links = {
-  github: "https://github.com/MSobieray",
+  github: "https://github.com/hyfyn",
   linkedin: "https://linkedin.com/in/mattsobieray",
 };
 
