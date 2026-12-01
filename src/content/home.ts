@@ -33,10 +33,8 @@ export const profile = {
   title: "Senior Software Engineer",
   location: "Colorado",
   avatar: "/images/avatar-320.jpg",
-  intro:
-    "I've spent over a decade building for the web — from the LAMP stack and WordPress to React, TypeScript, Node, PostgreSQL, and now Go and BigQuery.",
-  approach:
-    "I like owning a project from the design doc through release, and using data to drive iterations.",
+  summary:
+    "I own projects from the design doc through release. Lately I build agentic workflows with Claude Code that take on the repetitive parts of shipping, like scaffolding, migrations, tests and code review, so my teams spend their time on the hard problems.",
 };
 
 export const highlights = [
