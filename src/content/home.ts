@@ -38,9 +38,9 @@ export const profile = {
 };
 
 export const highlights = [
-  { value: "10+ years", label: "Building for the web" },
-  { value: "$25K+ MRR", label: "From a paid add-on I led at Kinsta" },
-  { value: "100K+ sites", label: "Monitored every 2 minutes" },
+  { value: "10+ years", label: "Building across the web" },
+  { value: "$25K+ MRR", label: "Increased Kinsta's revenue" },
+  { value: "100K+ websites", label: "Scaled Kinsta's uptime monitiroing to handle" },
 ];
 
 export const links = {
