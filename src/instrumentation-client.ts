@@ -1,13 +1,15 @@
 import posthog from "posthog-js";
 
 const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-const host = process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com";
 
 // Analytics only runs in production builds with a key configured, so local
 // dev sessions never pollute the data.
 if (key && process.env.NODE_ENV === "production") {
   posthog.init(key, {
-    api_host: host,
+    // Same-origin path that vercel.json rewrites to PostHog, so ad blockers
+    // that block posthog.com don't drop events.
+    api_host: "/ingest",
+    ui_host: "https://us.posthog.com",
     // Pinned snapshot of SDK defaults; includes automatic $pageview /
     // $pageleave on client-side (history API) navigations.
     defaults: "2026-08-30",
